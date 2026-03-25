@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pakistan Community Centre Derby — hall hire, community activities, advice services, and sports facilities at 103 Harrington Street, Pear Tree, Derby.">
+  <title>Pakistan Community Centre Derby</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #1a5c2e;
+      --green-light: #2a7a42;
+      --gold:    #c8922a;
+      --white:   #ffffff;
+      --off-white: #f8f6f2;
+      --text:    #1a1a1a;
+      --muted:   #555;
+      --border:  #ddd;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    header {
+      background: var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.8;
+      letter-spacing: 0.05em;
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      margin-left: 1.5rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white); text-decoration: none; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    @media (max-width: 700px) {
+      nav { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--green); padding: 1rem 1.5rem; gap: 0.5rem; }
+      nav.open { display: flex; }
+      nav a { margin: 0; padding: 0.4rem 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .nav-toggle { display: flex; }
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 60%, #3a9a55 100%);
+      color: var(--white);
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content { position: relative; max-width: 700px; margin: 0 auto; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .btn-gold:hover {
+      background: #b07d22;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.7);
+      color: var(--white);
+      margin-left: 0.75rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+      text-decoration: none;
+    }
+
+    /* SECTIONS */
+    section { padding: 4rem 1.5rem; }
+    section:nth-child(even) { background: var(--off-white); }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* QUICK LINKS */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .quick-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 4px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .quick-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .quick-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+    }
+
+    .quick-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+    .about-img {
+      background: var(--border);
+      border-radius: 6px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    /* HIRE */
+    .hire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .hire-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+    }
+
+    .hire-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.35rem;
+    }
+
+    .hire-card .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .hire-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ACTIVITIES */
+    .activity-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .activity-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .activity-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 0.2rem;
+    }
+
+    .activity-item p {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* HOURS TABLE */
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .hours-table th {
+      text-align: left;
+      padding: 0.6rem 1rem;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .hours-table td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hours-table tr:nth-child(even) td { background: var(--off-white); }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-detail {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-detail .ci {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .contact-detail strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.1rem; }
+    .contact-detail p, .contact-detail a { font-size: 0.95rem; color: var(--text); }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text); }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26,92,46,0.1);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-green:hover { background: var(--green-light); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      background: var(--green);
+      color: rgba(255,255,255,0.8);
+      padding: 2.5rem 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner a { color: rgba(255,255,255,0.8); }
+    .footer-inner a:hover { color: var(--white); }
+
+    /* BANNER */
+    .notice-bar {
+      background: var(--gold);
+      color: var(--white);
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="notice-bar">
+    Hall hire enquiries: call 01332 774055 or email info@pakistancommunitycentrederby.co.uk
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <div class="logo">
+        Pakistan Community Centre
+        <span>Derby — Est. 1980s</span>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="this.nextElementSibling.classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#hire">Hall Hire</a>
+        <a href="#activities">Activities</a>
+        <a href="#advice">Advice</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>A centre for the whole community</h1>
+      <p>Serving Derby's Pakistani community since the 1980s. Hall hire, sports, advice services, and community events — all at Pear Tree.</p>
+      <a href="#hire" class="btn btn-gold">Hire the Hall</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section style="padding: 3rem 1.5rem; background: var(--white);">
+    <div class="container">
+      <div class="quick-links">
+        <div class="quick-card">
+          <div class="icon">🎉</div>
+          <h3>Hall Hire</h3>
+          <p>Weddings, mehndis, celebrations and conferences. Up to 2,000 guests.</p>
+        </div>
+        <div class="quick-card">
+          <div class="icon">🏋️</div>
+          <h3>Gym &amp; Sports</h3>
+          <p>Gymnasium with changing rooms, sauna, and competitive sports events.</p>
+        </div>
+        <div class="quick-card">
+          <div class="icon">📋</div>
+          <h3>Advice Services</h3>
+          <p>Passport, visa, benefits, and immigration form filling. Weekdays 9am–4pm.</p>
+        </div>
+        <div class="quick-card">
+          <div class="icon">🤝</div>
+          <h3>Community Support</h3>
+          <p>Councillor surgeries, luncheon clubs, and Derby Muslim Forum liaison.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">About us</div>
+          <h2>Derby's Pakistani community hub since the 1980s</h2>
+          <p>The Pakistan Community Centre was established in the early 1980s with support from Derby City Council. What began as a space for the Pakistani community has grown into one of the region's most significant voluntary organisations.</p>
+          <br>
+          <p>We welcome everyone, regardless of background or beliefs. Our facilities have been recently refurbished — including a new CCTV system, upgraded reception, and a new gymnasium with changing rooms and sauna.</p>
+          <br>
+          <p>The centre is managed by Mohammed Yaqub, a long-standing and active member of the Derby community.</p>
+        </div>
+        <img src="hall.jpg" alt="Pakistan Community Centre main hall" style="border-radius: 6px; width: 100%; aspect-ratio: 4/3; object-fit: cover;">
+      </div>
+    </div>
+  </section>
+
+  <!-- HIRE -->
+  <section id="hire">
+    <div class="container">
+      <div class="section-label">Hall hire</div>
+      <h2>One of the region's largest community venues</h2>
+      <p class="lead">Our main hall accommodates up to 2,000 guests. Partition options available for separate spaces. Fully licensed for civil marriages.</p>
+      <div class="hire-grid">
+        <div class="hire-card">
+          <h3>Wedding</h3>
+          <div class="price">£1,500</div>
+          <p>Full hall hire for wedding ceremonies and receptions. Civil marriage licensing available on site.</p>
+        </div>
+        <div class="hire-card">
+          <h3>Mehndi</h3>
+          <div class="price">£1,000</div>
+          <p>Mehndi celebrations with partition options for gender-separate gatherings.</p>
+        </div>
+        <div class="hire-card">
+          <h3>Other Events</h3>
+          <div class="price">POA</div>
+          <p>Sangeet, dholki, birthday parties, stage performances, conferences, and councillor surgeries. Call for pricing.</p>
+        </div>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--muted);">To make a booking enquiry, use the contact form below or call 01332 774055.</p>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section id="activities">
+    <div class="container">
+      <div class="section-label">Activities</div>
+      <h2>Something for everyone</h2>
+      <p class="lead">From competitive sport to community socials — the centre runs a range of activities throughout the week.</p>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-icon">🥊</div>
+          <div>
+            <h4>Karate</h4>
+            <p>Regular training and competitive tournaments hosted at the centre.</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">🏐</div>
+          <div>
+            <h4>Volleyball</h4>
+            <p>Team volleyball events and tournament hosting.</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">⚽</div>
+          <div>
+            <h4>Football</h4>
+            <p>Football events and community matches.</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">🏋️</div>
+          <div>
+            <h4>Weightlifting &amp; Fitness</h4>
+            <p>Gymnasium with changing rooms and sauna. Arm wrestling and stone lifting events.</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">🍽️</div>
+          <div>
+            <h4>Luncheon Club</h4>
+            <p>Regular community lunch for elderly members and the wider community.</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">🏛️</div>
+          <div>
+            <h4>Councillor Surgeries</h4>
+            <p>Regular surgeries held at the centre for community members to raise local issues.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVICE -->
+  <section id="advice">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">Advice services</div>
+          <h2>Free help with documents and forms</h2>
+          <p>Our staff can assist with a wide range of official documents and applications. All services are free of charge to community members.</p>
+          <br>
+          <ul style="list-style: none; padding: 0;">
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem;">Pakistani passport and National Identity Card (NICOP) forms</li>
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem;">British passport form completion and attestation</li>
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem;">Visa and sponsorship form assistance</li>
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem;">Naturalisation and residency applications</li>
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem;">Benefits guidance and form filling</li>
+            <li style="padding: 0.4rem 0; font-size: 0.95rem;">Urdu translation of marriage, birth, and death certificates</li>
+          </ul>
+        </div>
+        <div>
+          <div class="section-label">Opening hours</div>
+          <h2>When we're open</h2>
+          <table class="hours-table">
+            <thead>
+              <tr><th>Day</th><th>Hours</th><th>Services</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Monday</td><td>9:30am – 4:30pm</td><td>Advice, admin, bookings</td></tr>
+              <tr><td>Tuesday</td><td>9:30am – 4:30pm</td><td>Advice, admin, bookings</td></tr>
+              <tr><td>Wednesday</td><td>9:30am – 4:30pm</td><td>Advice, admin, bookings</td></tr>
+              <tr><td>Thursday</td><td>9:30am – 4:30pm</td><td>Advice, admin, bookings</td></tr>
+              <tr><td>Friday</td><td>9:30am – 4:30pm</td><td>Advice, admin, bookings</td></tr>
+              <tr><td>Saturday</td><td>Events only</td><td>Hall hire events</td></tr>
+              <tr><td>Sunday</td><td>Events only</td><td>Hall hire events</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2>Get in touch</h2>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-detail">
+            <div class="ci">📍</div>
+            <div>
+              <strong>Address</strong>
+              <p>103 Harrington Street<br>Pear Tree, Derby<br>DE23 8PB</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="ci">📞</div>
+            <div>
+              <strong>Phone</strong>
+              <a href="tel:01332774055">01332 774055</a><br>
+              <a href="tel:07905853822">07905 853822</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="ci">✉️</div>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:info@pakistancommunitycentrederby.co.uk">info@pakistancommunitycentrederby.co.uk</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="ci">🕐</div>
+            <div>
+              <strong>Office Hours</strong>
+              <p>Monday to Friday, 9:00am – 4:00pm</p>
+            </div>
+          </div>
+          <div style="margin-top: 1.5rem; border-radius: 6px; overflow: hidden; height: 220px;">
+            <iframe src="https://maps.google.com/maps?q=103+Harrington+Street,+Pear+Tree,+Derby,+DE23+8PB&output=embed" width="100%" height="220" style="border: 0; display: block;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+        <div>
+          <p style="margin-bottom: 1.5rem; color: var(--muted); font-size: 0.95rem;">Use this form to enquire about hall hire, activities, or advice services. We'll get back to you within 2 working days.</p>
+          <form>
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="enquiry">Enquiry type</label>
+              <select id="enquiry">
+                <option value="">Select one</option>
+                <option>Hall hire — Wedding</option>
+                <option>Hall hire — Mehndi</option>
+                <option>Hall hire — Other event</option>
+                <option>Advice services</option>
+                <option>Sports / activities</option>
+                <option>General enquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell us about your enquiry — event date, number of guests, or any questions you have."></textarea>
+            </div>
+            <button type="submit" class="btn btn-green" style="width: 100%; padding: 0.8rem;">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: white;">Pakistan Community Centre Derby</strong><br>
+        103 Harrington Street, Pear Tree, Derby, DE23 8PB
+      </div>
+      <div style="text-align: right;">
+        <a href="tel:01332774055">01332 774055</a> &nbsp;|&nbsp;
+        <a href="mailto:info@pakistancommunitycentrederby.co.uk">info@pakistancommunitycentrederby.co.uk</a><br>
+        <span style="font-size: 0.8rem; opacity: 0.6; margin-top: 0.4rem; display: block;">Registered in England and Wales</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
